@@ -18,6 +18,7 @@
     const systemTheme = () => light.matches ? 'light' : 'dark';
     let preference;
     try { preference = localStorage.getItem('portfolio-theme'); } catch {}
+    if (preference !== 'light' && preference !== 'dark') preference = null;
     const currentTheme = () => preference || systemTheme();
     document.documentElement.dataset.theme = currentTheme();
   </script>
