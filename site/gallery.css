@@ -227,6 +227,8 @@ section a.glass-card {
 }
 main { display: flex; flex-direction: column; gap: var(--gap) }
 main > section { flex: none }
+section:not(:has(a)) + .empty { display: block }
+.empty { display: none; margin: 0 auto; padding: 1rem; max-width: var(--content); text-align: center }
 .signature {
   --glasskit-preset-tint: rgb(0 32 52 / 45%);
   width: fit-content;
