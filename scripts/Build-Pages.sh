@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+output=${1:?Provide an empty output directory}
+version=$(<VERSION)
+if [[ ! "$version" =~ ^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$ ]]; then
+  echo "Expected MAJOR.MINOR.PATCH in VERSION" >&2
+  exit 1
+fi
+python3 -B -m unittest discover -s scripts
+python3 -B scripts/check.py
+cp -R site/index.html site/gallery.css site/glasskit-preset.css site/icons site/canyon-flow "$output/"
+if [[ "${REFRESH_GALLERY:-}" == true ]]; then
+  python3 scripts/gallery.py "$output"
+else
+  cp site/projects.json "$output/"
+fi
+sed -i "s/<!--gallery-version-->/ - v${version}/" "$output/index.html"
+grep -Fq "@forbish</a> - v${version}" "$output/index.html"
+python3 -B scripts/check.py "$output"

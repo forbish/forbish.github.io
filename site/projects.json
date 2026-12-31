@@ -1,0 +1,59 @@
+[
+  {
+    "name": "Contractor",
+    "description": "A Renovate extension that keeps files from third-party vendors up to date in your repository.",
+    "url": "https://github.com/forbish/contractor",
+    "image": "https://raw.githubusercontent.com/forbish/contractor/ef092c71a0149866f58fdd3d86c6b030db6004c6/assets/social-preview.jpg"
+  },
+  {
+    "name": "Audio and Video Controls",
+    "description": "Speaker, microphone, and webcam controls for the PowerToys Command Palette Dock",
+    "url": "https://github.com/forbish/cmdpal-av-controls",
+    "image": "https://raw.githubusercontent.com/forbish/cmdpal-av-controls/d08794ef3bcd22ee81ca3e99db6d353c12c6984e/assets/social-preview.png"
+  },
+  {
+    "name": "Dynamic Backgrounds",
+    "description": "Parametric WebGL website backgrounds built with pure CSS and vanilla JavaScript.",
+    "url": "https://github.com/forbish/dynamic-backgrounds",
+    "image": "https://raw.githubusercontent.com/forbish/dynamic-backgrounds/896a40eb3141fd34ba4d92408b1e7de5d8065731/assets/social-preview.jpg",
+    "overlay": true
+  },
+  {
+    "name": "NeverKnown",
+    "description": "A password generator that keeps your secrets, even from you.",
+    "url": "https://github.com/forbish/neverknown",
+    "image": "https://raw.githubusercontent.com/forbish/neverknown/7ac2848fbbc4ed48f9f457c836b8d67010d9a72d/docs/social-preview.png"
+  },
+  {
+    "name": "sh-helpers",
+    "description": "A comprehensive POSIX shell function library for building robust CLI tools",
+    "url": "https://github.com/forbish/sh-helpers",
+    "image": "https://raw.githubusercontent.com/forbish/sh-helpers/8c434ee1ac130d31d11d42cc787830cf36b70175/assets/social-preview.png",
+    "overlay": true
+  },
+  {
+    "name": "Ventoy Updater",
+    "description": "Keep Ventoy USB drives up to date with a YAML manifest, verified downloads and reproducible image sets for Linux and Windows.",
+    "url": "https://github.com/forbish/ventoy-updater",
+    "image": "https://raw.githubusercontent.com/forbish/ventoy-updater/fe42638e61ab194b701fc06176166a749f9779d3/assets/social-preview.jpg"
+  },
+  {
+    "name": "GlassKitPreset",
+    "description": "A personalised CSS preset for consistent GlassKit styling across web apps.",
+    "url": "https://github.com/forbish/GlassKitPreset",
+    "image": "https://raw.githubusercontent.com/forbish/GlassKitPreset/3b090059791a90b13c356953e0e44cf40d2c9940/assets/social-preview.jpg"
+  },
+  {
+    "name": "Windows Volume Calculator",
+    "description": "Calculate Windows partition sizes for a target volume capacity, accounting for filesystem overhead.",
+    "url": "https://github.com/forbish/win-volume-calc",
+    "image": "https://raw.githubusercontent.com/forbish/win-volume-calc/0ab9c087fc7c8cccb1dee1c6189d7b74004b8f7b/assets/social-preview.jpg",
+    "overlay": true
+  },
+  {
+    "name": "MEGA DL Web UI",
+    "description": "A lightweight, self-hosted web UI for downloading shared files and folders from MEGA.",
+    "url": "https://github.com/forbish/mega-dl-webui",
+    "image": "https://raw.githubusercontent.com/forbish/mega-dl-webui/7db3af5d2a692ba3cb5cb6a262c4ad66ef07875c/assets/social-preview.jpg"
+  }
+]

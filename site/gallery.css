@@ -1,0 +1,312 @@
+* { box-sizing: border-box }
+html { scroll-padding-top: 13rem; scrollbar-color: #83c3cc #082e42 }
+body {
+  /* Protect labels from wallpaper highlights and artwork scrolling under the header. */
+  --header-backing: rgb(0 17 35 / 58%);
+  --caption-backing: rgb(0 17 35 / 18%);
+  --tone: 0 24 15;
+  --control-tint: 19%;
+  --solid: #261d3c;
+  --hover: #06465c66;
+  --pressed: #16445699;
+  --gl-border-medium: rgb(224 210 255 / 30%);
+  --header-height: 10rem;
+  --radius: clamp(22px, 2.3vw, 32px);
+  --gap: clamp(16px, 2vw, 28px);
+  --top: 12px;
+  --content: min(93vw, 100vw - 36px, 1220px);
+  margin-block: var(--gap) 16px;
+  background: #07344a;
+  color: white;
+  font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+iframe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  /* Canyon Flow has brighter highlights than the static wallpaper. */
+  filter: brightness(.62);
+  pointer-events: none;
+  z-index: -1;
+}
+header, section {
+  width: var(--content);
+  margin-inline: auto;
+}
+[data-theme=light] body {
+  --header-backing: rgb(241 255 252 / 56%);
+  --caption-backing: var(--header-backing);
+  --tone: 240 255 247;
+  --control-tint: 16%;
+  --solid: #f5faf8;
+  --hover: #edffffa8;
+  --pressed: #fff4c4cf;
+  --gl-border-medium: #fff9;
+  background: #d4eeeb;
+  color: #092438;
+}
+.glass-card {
+  --gl-radius-card: var(--radius);
+  text-shadow: 0 1px 3px #050312cc;
+  overflow: visible;
+}
+[data-theme=light] iframe { filter: brightness(1.13) }
+[data-theme=light] .glass-card { text-shadow: 0 1px 3px #fffc }
+[data-theme=light] :is(p, span) { color: #102835 }
+[data-theme=light] .github::before { filter: brightness(0) }
+[data-theme=light] nav a { background: #ffffff4d; border-color: #17384f66 }
+[data-theme=light] :focus-visible { outline-color: #5630a0 }
+header, nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+header.glass-card {
+  background-color: var(--header-backing);
+  position: relative;
+  z-index: 1;
+  padding: clamp(18px, 2vw, 28px) clamp(22px, 3vw, 40px);
+  margin-bottom: var(--gap);
+}
+h1 { margin: 0; font-size: clamp(2rem, 4.2vw, 3.7rem); letter-spacing: -.045em; line-height: 1.1 }
+p { margin: .25em 0 0; font-size: clamp(1rem, 1.5vw, 1.3rem); color: #dcf7ff }
+nav {
+  flex: none;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+}
+a { color: inherit; text-decoration: none }
+nav a, #theme-switch {
+  --control-filter: blur(calc(var(--glasskit-preset-surface-blur) / 2))
+    saturate(150%) brightness(1.2);
+  -webkit-backdrop-filter: var(--control-filter);
+  backdrop-filter: var(--control-filter);
+}
+nav a {
+  display: inline-flex;
+  justify-content: center;
+  white-space: nowrap;
+  width: max(9.6em, 158px);
+  align-items: center;
+  gap: 12px;
+  padding-block: max(12px, var(--radius) - 17px);
+  padding-inline: 16px 20px;
+  background: #b3eaff12;
+  border: 1px solid #ceeefe66;
+  border-radius: var(--radius);
+}
+.github::before, .resume svg { width: 42px; height: 42px }
+.resume svg { overflow: visible }
+#theme-switch {
+  --gl-pill-size: 44px;
+  --gl-surface-3: rgb(var(--tone) / var(--control-tint));
+  --gl-surface-5: rgb(var(--tone) / 40%);
+  flex: none;
+  padding: 0;
+  color: #adffdf;
+}
+[data-theme=light] #theme-switch { color: #00372c }
+@media (forced-colors: none) {
+  #theme-switch:not(:hover) { background-image: var(--gl-gloss-droplet) }
+}
+#theme-switch:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+#theme-switch svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round }
+[data-theme=light] .moon, [data-theme=dark] .sun { display: none }
+.spark { opacity: 0 }
+@keyframes write {
+  12%, 24% { width: 30px }
+}
+#cv-h rect:nth-child(2) { --delay: 70ms }
+#cv-h rect:nth-child(3) { --delay: 140ms }
+@keyframes spin {
+  0% { transform: rotate(0) }
+  68% { transform: translateY(-17px) rotate(192deg) scale(1.4) }
+  100% { transform: rotate(180deg) }
+}
+@keyframes flash {
+  0%, 100% { opacity: 0; transform: scale(0) }
+  42% { opacity: 1; transform: scale(1.42) }
+}
+.github::before {
+  content: "";
+  background: url(icons/github.svg) center/35px no-repeat;
+  filter: brightness(0) invert(1);
+}
+@keyframes nod {
+  30% { transform: rotate(-12deg) }
+  65% { transform: rotate(8deg) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.touch) .resume:is(:hover, :focus-visible) #cv-h rect {
+    animation: write .41s ease-in-out var(--delay, 0s);
+  }
+  body:not(.touch) .resume:is(:hover, :focus-visible) #cv-gem {
+    transform-origin: 364px 383px;
+    animation: spin .6s cubic-bezier(.65, 0, .35, 1) .25s;
+  }
+  body:not(.touch) .resume:is(:hover, :focus-visible) .spark {
+    animation: flash .32s ease-out .8s;
+  }
+  body:not(.touch) .github:is(:hover, :focus-visible)::before { animation: nod .55s ease-in-out }
+}
+.art { display: block; position: relative }
+a[href$="/dynamic-backgrounds"] .art.overlay::after {
+  content: "";
+  position: absolute;
+  /* Match the rounded tile in the 1280 × 640 gallery artwork. */
+  left: 9.45%;
+  top: 24.45%;
+  width: 21.55%;
+  aspect-ratio: 1;
+  background: url(icons/dynamic-backgrounds.svg) center/contain no-repeat;
+}
+@keyframes activity {
+  25%, 75% { opacity: 1 }
+  0%, 50%, 100% { opacity: 0 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a[href$="/sh-helpers"] .art.overlay::after,
+  a[href$="/win-volume-calc"] .art.overlay::after {
+    content: "";
+    position: absolute;
+    background: #baffbb;
+    box-shadow: 0 0 7px 2px #4aff74;
+    opacity: 0;
+  }
+  a[href$="/sh-helpers"] .art.overlay::after {
+    left: 26.25%;
+    top: 45.6%;
+    width: 4.95%;
+    height: 2.2%;
+    transform: skew(-13deg, -3deg);
+  }
+  a[href$="/win-volume-calc"] .art.overlay::after {
+    left: 20.3%;
+    top: 64.8%;
+    width: 1%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  body:not(.touch) a:is(:hover, :focus-visible):is([href$="/sh-helpers"], [href$="/win-volume-calc"]) .art.overlay::after {
+    animation: activity 1.2s ease-in-out;
+  }
+}
+section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: var(--gap);
+}
+section a.glass-card {
+  background-color: var(--caption-backing);
+  display: block;
+  height: 100%;
+  padding: 12px 12px 22px;
+}
+/* The mask creates a backdrop root. Keep the fixed wallpaper inside it
+   so the scrolling cards can sample it, including on the first frame. */
+@media (min-height: 501px) {
+  body { margin: 0 }
+  main {
+    position: fixed;
+    inset: calc(var(--top) + var(--radius)) 0 0;
+    mask-image: linear-gradient(transparent, black calc(var(--header-height) - var(--radius)));
+    overflow-y: auto;
+    scrollbar-gutter: stable both-edges;
+    scrollbar-width: thin;
+    padding-block: calc(var(--header-height) - var(--radius) + var(--gap)) 16px;
+    scroll-padding-top: calc(var(--header-height) - var(--radius) + 10px);
+  }
+  header.glass-card {
+    position: fixed;
+    inset: var(--top) 0 auto;
+    margin-bottom: 0;
+  }
+}
+main { display: flex; flex-direction: column; gap: var(--gap) }
+main > section { flex: none }
+.signature {
+  --glasskit-preset-tint: rgb(0 32 52 / 45%);
+  width: fit-content;
+  margin: auto auto 0;
+  padding: 0 1rem;
+  border-radius: 999px;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+[data-theme=light] .signature { --glasskit-preset-tint: rgb(225 250 255 / 50%) }
+.signature, .signature .github { display: flex; align-items: center; gap: .4rem }
+.signature .github { min-height: 44px; font-weight: 600; border-radius: 999px }
+.signature .github::before { width: 18px; height: 18px; background-size: 18px }
+section img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  border-radius: clamp(12px, 1.6vw, 21px);
+}
+strong, span { display: block; margin-inline: 10px }
+strong { margin-top: .7em; font-size: 1.14rem; line-height: 1.25 }
+span { margin-top: .25em; color: #f6fcff }
+:is(section, nav) a {
+  transition: transform .18s ease-out, background-color .18s, border-color .18s, box-shadow .18s;
+}
+body:where(:not(.touch)) a:hover {
+  transform: scale(1.032);
+  border-color: #87fff5;
+  background-color: var(--hover, #06465c);
+  box-shadow: inset 0 0 0 1px #9efff3ba, 0 0 19px #54e6ee59, 0 12px 30px #00152488;
+}
+body a:active {
+  transform: scale(.972);
+  border-color: #fff1b2;
+  background-color: var(--pressed, #164456);
+  box-shadow: inset 0 0 0 2px #ffda80, inset 0 4px 16px #00142588, 0 0 16px #ffd77860;
+  transition-duration: 75ms;
+}
+:focus-visible { outline: 3px solid #fff4a8; outline-offset: 4px }
+main:focus-visible { outline-offset: -4px }
+@media (max-width: 780px) {
+  header.glass-card { gap: 10px; padding: 16px }
+  nav { gap: 8px }
+  nav a { width: 8.45em; padding: 8px 10px; gap: 7px; font-size: .95rem; }
+  .github::before, .resume svg { width: 36px; height: 36px }
+  .github::before { background-size: 30px }
+}
+@media (max-width: 610px) {
+  header.glass-card { padding: 14px 12px; gap: 8px }
+  nav a { padding: 9px 6px; gap: 4px; font-size: .9rem; width: 7.9em }
+  .github::before, .resume svg { width: 34px; height: 34px }
+}
+@media (max-width: 35rem) {
+  header.glass-card { flex-direction: column; text-align: center }
+  nav { width: 100% }
+  nav a { flex: 1 1 0; min-width: 0 }
+}
+@media (max-width: 360px) {
+  nav { gap: 5px }
+  nav a { padding-inline: 2px; gap: 2px; font-size: .85rem }
+  .github::before, .resume svg { width: 27px; height: 34px }
+  .github::before { background-size: 25px }
+}
+@media (max-height: 500px) {
+  html { scroll-padding-top: 1rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art.overlay::after { display: none }
+  body a, #theme-switch { transition: none !important; transform: none !important }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-card { background: var(--solid) !important }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .glass-card, nav a, #theme-switch {
+    background: var(--solid) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

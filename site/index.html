@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name='description' content='Open-source projects by Forbes Holden, from dependency automation and shell tools to interactive WebGL backgrounds.'>
+  <title>Forbes Holden · Open source projects</title>
+  <script>
+    // Register before images load, including on a warm browser cache.
+    document.addEventListener('error', event => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement) || !img.closest('section')) return;
+      const source = img.parentElement.querySelector('source');
+      if (source && img.currentSrc !== img.src) source.remove();
+      else img.closest('section > div').remove();
+    }, true);
+    const light = matchMedia('(prefers-color-scheme: light)');
+    const systemTheme = () => light.matches ? 'light' : 'dark';
+    let preference;
+    try { preference = localStorage.getItem('portfolio-theme'); } catch {}
+    const currentTheme = () => preference || systemTheme();
+    document.documentElement.dataset.theme = currentTheme();
+  </script>
+  <link rel="stylesheet" href="glasskit-preset.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body data-glasskit-preset>
+    <header class="glass-card glass-card--glow">
+      <div>
+        <h1>Forbes Holden</h1>
+        <p>Open source projects</p>
+      </div>
+      <nav>
+        <a class="github" href="https://github.com/forbish" aria-label="@forbish on GitHub">@forbish</a>
+        <a class="resume" href="https://hire.forb.sh/">
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 512 512">
+            <defs>
+              <linearGradient id="cv-a">
+                <stop stop-color="#00a616"/>
+                <stop offset=".07" stop-color="#69ff44"/>
+                <stop offset=".27" stop-color="#00efae"/>
+                <stop offset=".82" stop-color="#00dfff"/>
+                <stop offset=".955" stop-color="#cff"/>
+                <stop offset="1" stop-color="#4262cc"/>
+              </linearGradient>
+              <linearGradient id="cv-c" x2="0" y2="1">
+                <stop stop-color="#fff" stop-opacity=".94"/>
+                <stop offset=".024" stop-color="#fff" stop-opacity=".035"/>
+                <stop offset=".08" stop-color="#002637" stop-opacity=".6"/>
+                <stop offset=".48" stop-color="#000414" stop-opacity=".88"/>
+                <stop offset=".93" stop-color="#003335" stop-opacity=".66"/>
+                <stop offset=".975" stop-color="#002417" stop-opacity=".05"/>
+                <stop offset="1" stop-color="#000f16" stop-opacity=".86"/>
+              </linearGradient>
+              <linearGradient id="cv-d" x2="1" y2=".48">
+                <stop stop-color="#006323"/>
+                <stop offset=".24" stop-color="#003629"/>
+                <stop offset=".68" stop-color="#00232c"/>
+                <stop offset="1" stop-color="#003345"/>
+              </linearGradient>
+              <linearGradient id="cv-i" x2=".42" y2="1">
+                <stop stop-color="#fff"/>
+                <stop offset=".29" stop-color="#d4dbec"/>
+                <stop offset=".54" stop-color="#fff"/>
+                <stop offset=".78" stop-color="#cad3e8"/>
+                <stop offset="1" stop-color="#fafaff"/>
+              </linearGradient>
+              <linearGradient id="cv-j" x2="0" y2="1">
+                <stop stop-color="#fff"/>
+                <stop offset=".2" stop-color="#f8fbff"/>
+                <stop offset=".85" stop-color="#c6d6e6"/>
+                <stop offset="1" stop-color="#fff"/>
+              </linearGradient>
+              <linearGradient id="cv-l" x2="1" y2="1">
+                <stop stop-color="#fff"/>
+                <stop offset=".45" stop-color="#deafff"/>
+                <stop offset=".55" stop-color="#9952e3"/>
+                <stop offset="1" stop-color="#fff"/>
+              </linearGradient>
+              <path id="cv-g" d="M148 102h106l-7 28h-73l-7 24h63l-7 28h-63l-14 53h-33zm122 0h32l-13 50h46l13-50h33l-35 133h-33l14-53h-46l-14 53h-32z"/>
+              <path id="cv-k" d="M364 335q10 39 48 48-38 9-48 48-10-39-48-48 38-9 48-48"/>
+              <radialGradient id="cv-f">
+                <stop stop-color="#fff"/>
+                <stop offset=".32" stop-color="#fff" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </radialGradient>
+              <clipPath id="cv-e">
+                <rect width="396" height="456" x="58" y="32" rx="54"/>
+              </clipPath>
+              <filter id="cv-b" width="200%" height="200%" x="-50%" y="-50%">
+                <feGaussianBlur stdDeviation="6"/>
+              </filter>
+            </defs>
+            <rect width="396" height="456" x="58" y="32" fill="url(#cv-a)" filter="url(#cv-b)" opacity=".75" rx="54"/>
+            <rect width="396" height="456" x="58" y="32" fill="url(#cv-a)" stroke="url(#cv-a)" stroke-width="3" rx="54"/>
+            <rect width="392" height="452" x="60" y="34" fill="url(#cv-c)" stroke="#fff" stroke-opacity=".8" rx="52"/>
+            <rect width="378" height="432" x="67" y="45" fill="#00252e" stroke="url(#cv-a)" stroke-width="8" filter="url(#cv-b)" rx="43"/>
+            <rect width="358" height="412" x="77" y="50" fill="url(#cv-d)" stroke="url(#cv-a)" stroke-width="3" rx="34"/>
+            <path fill="#fff" d="M78 146V85q0-34 34-34h288q34 0 34 34v45q-19-59-79-57H117q-39 0-39 73" opacity=".035"/>
+            <g clip-path="url(#cv-e)">
+              <rect width="380" height="441" x="66" y="38" fill="none" stroke="url(#cv-a)" stroke-width="2" rx="46"/>
+              <ellipse cx="122" cy="46" fill="url(#cv-f)" rx="52" ry="10"/>
+              <ellipse cx="398" cy="45" fill="url(#cv-f)" rx="51" ry="14"/>
+              <ellipse cx="383" cy="467" fill="url(#cv-f)" rx="72" ry="9"/>
+              <ellipse cx="68" cy="393" fill="url(#cv-f)" rx="8" ry="64"/>
+              <ellipse cx="449" cy="142" fill="#bc7aff" filter="url(#cv-b)" rx="5" ry="84"/>
+            </g>
+            <g filter="url(#cv-b)" transform="translate(0 7)">
+              <use href="#cv-g"/>
+            </g>
+            <use y="5" fill="#8597ae" href="#cv-g"/>
+            <use fill="url(#cv-i)" stroke="#fff" stroke-linejoin="round" stroke-width="1.6" href="#cv-g"/>
+            <path fill="#fff" d="M148 102h106l-7 5h-95l-39 128zm122 0h32l-6 5h-22l-39 128zm78 0h33l-7 5h-22l-17 45Z" opacity=".7"/>
+            <g id="cv-h" fill="url(#cv-j)" stroke="#fff" stroke-width="1.5">
+              <rect width="293" height="30" x="106" y="273" rx="15"/>
+              <rect width="209" height="30" x="106" y="328" rx="15"/>
+              <rect width="156" height="30" x="106" y="383" rx="15"/>
+            </g>
+            <g id="cv-gem">
+              <use fill="#bb63ff" stroke="#bf67ff" stroke-width="7" filter="url(#cv-b)" href="#cv-k"/>
+              <use fill="url(#cv-l)" stroke="#f4dcff" stroke-width="2" href="#cv-k"/>
+              <path fill="#fff" d="M364 335v48h-48q38-9 48-48m0 96v-48h48q-38 9-48 48" opacity=".52"/>
+            </g>
+            <g transform="translate(422 68)">
+              <g class="spark">
+                <g transform="translate(-364 -383)">
+                  <use href="#cv-k" fill="#edbdff" stroke="#dbbaff" stroke-width="22" filter="url(#cv-b)"/>
+                  <use href="#cv-k" fill="white"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+          Résumé
+        </a>
+        <button class="glass-pill" id="theme-switch" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></svg></button>
+      </nav>
+    </header>
+  <main tabindex="0" aria-label="Project gallery">
+    <iframe title="Canyon Flow" tabindex="-1" aria-hidden="true"></iframe>
+    <section aria-label="Projects">
+      <div>
+        <a class="glass-card glass-card--glow" href="https://github.com/forbish/contractor">
+          <picture class="art"><img src="https://raw.githubusercontent.com/forbish/contractor/ef092c71a0149866f58fdd3d86c6b030db6004c6/assets/social-preview.jpg" width="1280" height="640" alt=""></picture>
+          <strong>Contractor</strong>
+          <span>A Renovate extension that keeps files from third-party vendors up to date in your repository.</span>
+        </a>
+      </div>
+      <div>
+        <a class="glass-card glass-card--glow" href="https://github.com/forbish/cmdpal-av-controls">
+          <picture class="art"><img src="https://raw.githubusercontent.com/forbish/cmdpal-av-controls/d08794ef3bcd22ee81ca3e99db6d353c12c6984e/assets/social-preview.png" width="1280" height="640" alt=""></picture>
+          <strong>Audio and Video Controls</strong>
+          <span>Speaker, microphone, and webcam controls for the PowerToys Command Palette Dock</span>
+        </a>
+      </div>
+      <div>
+        <a class="glass-card glass-card--glow" href="https://github.com/forbish/dynamic-backgrounds">
+          <picture class="art overlay"><img src="https://raw.githubusercontent.com/forbish/dynamic-backgrounds/896a40eb3141fd34ba4d92408b1e7de5d8065731/assets/social-preview.jpg" width="1280" height="640" alt=""></picture>
+          <strong>Dynamic Backgrounds</strong>
+          <span>Parametric WebGL website backgrounds built with pure CSS and vanilla JavaScript.</span>
+        </a>
+      </div>
+      <div>
+        <a class="glass-card glass-card--glow" href="https://github.com/forbish/neverknown">
+          <picture class="art"><img src="https://raw.githubusercontent.com/forbish/neverknown/7ac2848fbbc4ed48f9f457c836b8d67010d9a72d/docs/social-preview.png" width="1280" height="640" alt=""></picture>
+          <strong>NeverKnown</strong>
+          <span>A password generator that keeps your secrets, even from you.</span>
+        </a>
+      </div>
+      <div>
+        <a class="glass-card glass-card--glow" href="https://github.com/forbish/sh-helpers">
+          <picture class="art overlay"><img src="https://raw.githubusercontent.com/forbish/sh-helpers/8c434ee1ac130d31d11d42cc787830cf36b70175/assets/social-preview.png" width="1280" height="640" alt=""></picture>
+          <strong>sh-helpers</strong>
+          <span>A comprehensive POSIX shell function library for building robust CLI tools</span>
+        </a>
+      </div>
+      <div>
+        <a class="glass-card glass-card--glow" href="https://github.com/forbish/ventoy-updater">
+          <picture class="art"><img src="https://raw.githubusercontent.com/forbish/ventoy-updater/fe42638e61ab194b701fc06176166a749f9779d3/assets/social-preview.jpg" width="1280" height="640" alt=""></picture>
+          <strong>Ventoy Updater</strong>
+          <span>Keep Ventoy USB drives up to date with a YAML manifest, verified downloads and reproducible image sets for Linux and Windows.</span>
+        </a>
+      </div>
+      <div>
+        <a class="glass-card glass-card--glow" href="https://github.com/forbish/GlassKitPreset">
+          <picture class="art"><img src="https://raw.githubusercontent.com/forbish/GlassKitPreset/3b090059791a90b13c356953e0e44cf40d2c9940/assets/social-preview.jpg" width="1280" height="640" alt=""></picture>
+          <strong>GlassKitPreset</strong>
+          <span>A personalised CSS preset for consistent GlassKit styling across web apps.</span>
+        </a>
+      </div>
+      <div>
+        <a class="glass-card glass-card--glow" href="https://github.com/forbish/win-volume-calc">
+          <picture class="art overlay"><img src="https://raw.githubusercontent.com/forbish/win-volume-calc/0ab9c087fc7c8cccb1dee1c6189d7b74004b8f7b/assets/social-preview.jpg" width="1280" height="640" alt=""></picture>
+          <strong>Windows Volume Calculator</strong>
+          <span>Calculate Windows partition sizes for a target volume capacity, accounting for filesystem overhead.</span>
+        </a>
+      </div>
+      <div>
+        <a class="glass-card glass-card--glow" href="https://github.com/forbish/mega-dl-webui">
+          <picture class="art"><img src="https://raw.githubusercontent.com/forbish/mega-dl-webui/7db3af5d2a692ba3cb5cb6a262c4ad66ef07875c/assets/social-preview.jpg" width="1280" height="640" alt=""></picture>
+          <strong>MEGA DL Web UI</strong>
+          <span>A lightweight, self-hosted web UI for downloading shared files and folders from MEGA.</span>
+        </a>
+      </div>
+    </section>
+    <footer class="signature glass-card glass-card--glow">
+      <a class="github" href="https://github.com/forbish">@forbish</a><!--gallery-version-->
+    </footer>
+  </main>
+  <script>
+    const header = document.querySelector('header');
+    new ResizeObserver(() => {
+      header.parentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+    }).observe(header);
+
+    // The fixed header sits outside the masked scroll area.
+    const gallery = document.querySelector('main');
+    header.addEventListener('wheel', e => {
+      if (e.ctrlKey || e.shiftKey || getComputedStyle(header).position !== 'fixed') return;
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? gallery.clientHeight : 1;
+      gallery.scrollBy(0, e.deltaY * unit);
+    }, {passive: true});
+
+    // Touch browsers can leave :hover active after the finger lifts.
+    for (const event of ['pointerdown', 'pointermove']) {
+      addEventListener(event, e => {
+        document.body.classList.toggle('touch', e.pointerType === 'touch');
+      }, {passive: true});
+    }
+
+    const frame = document.querySelector('iframe');
+    const configure = () => frame.contentWindow.postMessage({
+      type: 'wallpaper:configure',
+      values: {theme:document.documentElement.dataset.theme, palette:'lagoon', layers:19, speed:35, paused:false}
+    }, '*');
+    const toggle = document.querySelector('#theme-switch');
+    function syncTheme() {
+      const theme = currentTheme();
+      document.documentElement.dataset.theme = theme;
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      toggle.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      if (frame.src) configure();
+    }
+    syncTheme();
+    light.addEventListener('change', () => {
+      if (!preference) syncTheme();
+    });
+    toggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      preference = next === systemTheme() ? null : next;
+      syncTheme();
+      try {
+        if (preference) localStorage.setItem('portfolio-theme', preference);
+        else localStorage.removeItem('portfolio-theme');
+      } catch {}
+    });
+    frame.onload = configure;
+    frame.src = 'canyon-flow/index.html?preview&seed=42';
+  </script>
+</body>
+</html>

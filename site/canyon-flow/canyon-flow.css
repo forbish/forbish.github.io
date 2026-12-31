@@ -1,0 +1,21 @@
+.canyon-flow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(135deg, #b6d7ce, #f3e6c8, #eab88b);
+  --night: linear-gradient(135deg, #091925, #194752, #426962);
+}
+.canyon-flow[data-theme="dark"] {
+  background: var(--night);
+}
+@media (prefers-color-scheme: dark) {
+  .canyon-flow:not([data-theme="light"]) {
+    background: var(--night);
+  }
+}
+.canyon-flow canvas:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

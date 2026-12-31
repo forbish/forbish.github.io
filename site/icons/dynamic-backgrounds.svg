@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Dynamic Backgrounds</title>
+  <style>
+    /* The unanimated geometry doubles as the still for PNG exports. */
+    @media (prefers-reduced-motion: no-preference) {
+      circle { animation: bob 6s ease-in-out infinite; }
+      .rose { animation: swell 9s ease-in-out infinite; }
+      .violet { animation: roll 12s ease-in-out infinite; }
+      .blue { animation: drift 10s ease-in-out infinite; }
+      .indigo { animation: ebb 8s ease-in-out infinite; }
+    }
+    @keyframes bob {
+      50% { transform: translate(-1px, -5px); }
+    }
+    @keyframes swell {
+      50% { d: path(&quot;M0 33C17 7 40 44 64 21V64H0Z&quot;); }
+    }
+    @keyframes roll {
+      50% { d: path(&quot;M0 27C30 17 39 56 64 29V64H0Z&quot;); }
+    }
+    @keyframes drift {
+      50% { d: path(&quot;M0 46C22 57 39 15 64 35V64H0Z&quot;); }
+    }
+    @keyframes ebb {
+      50% { d: path(&quot;M0 56C24 61 36 28 64 46V64H0Z&quot;); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#211b42"/>
+      <stop offset="1" stop-color="#524488"/>
+    </linearGradient>
+    <linearGradient id="wave" x2="1" y2="0">
+      <stop stop-color="#89e5ed"/>
+      <stop offset="1" stop-color="#b298ff"/>
+    </linearGradient>
+    <clipPath id="tile">
+      <rect width="64" height="64" rx="15"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="url(#sky)" d="M0 0h64v64H0z"/>
+    <circle fill="#ffca85" cx="43" cy="20" r="10"/>
+    <path class="rose" fill="#f5a3bf" d="M0 36C22 1 36 50 64 18V64H0Z"/>
+    <path class="violet" fill="#8670dc" d="M0 24C25 21 31 58 64 26V64H0Z"/>
+    <path class="blue" fill="url(#wave)" d="M0 49C27 54 33 18 64 38V64H0Z"/>
+    <path class="indigo" fill="#433780" d="M0 58C30 62 43 25 64 49V64H0Z"/>
+  </g>
+</svg>
