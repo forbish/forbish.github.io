@@ -233,18 +233,19 @@ section a.glass-card {
     html:not(.ios-offset) main { mask-image: none }
     html:not(.ios-offset) section a.glass-card {
       --fade-depth: calc(var(--header-height) - var(--radius));
-      animation: fade-card linear;
+      animation: fade-card linear forwards;
       animation-timeline: view(block var(--fade-depth) 0px);
-      animation-range: exit-crossing 0% exit-crossing 100%;
+      animation-range: exit-crossing 0% exit-crossing calc(100% + var(--fade-depth));
     }
   }
   @keyframes fade-card {
     from, to {
       mask-image: linear-gradient(transparent calc(50% - var(--fade-depth)), black 50%);
       mask-size: 100% 200%;
+      mask-repeat: no-repeat;
     }
     from { mask-position: 0 100% }
-    to { mask-position: 0 0 }
+    to { mask-position: 0 var(--fade-depth) }
   }
 }
 /* Safari needs real document pixels behind both bars, outside the card mask. */
