@@ -13,9 +13,11 @@ body {
   --header-height: 10rem;
   --radius: clamp(22px, 2.3vw, 32px);
   --gap: clamp(16px, 2vw, 28px);
-  --top: 12px;
-  --content: min(93vw, 100vw - 36px, 1220px);
-  margin-block: var(--gap) 16px;
+  --top: calc(12px + env(safe-area-inset-top, 0px));
+  --bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  --side: max(18px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --content: min(93vw, 100vw - 2 * var(--side), 1220px);
+  margin-block: calc(var(--gap) + env(safe-area-inset-top, 0px)) var(--bottom);
   background: #07344a;
   color: white;
   font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
@@ -216,7 +218,7 @@ section a.glass-card {
     overflow-y: auto;
     scrollbar-gutter: stable both-edges;
     scrollbar-width: thin;
-    padding-block: calc(var(--header-height) - var(--radius) + var(--gap)) 16px;
+    padding-block: calc(var(--header-height) - var(--radius) + var(--gap)) var(--bottom);
     scroll-padding-top: calc(var(--header-height) - var(--radius) + 10px);
   }
   header.glass-card {
@@ -224,6 +226,12 @@ section a.glass-card {
     inset: var(--top) 0 auto;
     margin-bottom: 0;
   }
+}
+/* On iOS the scroll mask also clips the fixed wallpaper behind Safari's bars.
+   Let the scrollport clip cards under the header without masking the canvas. */
+@supports (-webkit-touch-callout: none) {
+  main { mask-image: none }
+  iframe { min-height: 100lvh }
 }
 main { display: flex; flex-direction: column; gap: var(--gap) }
 main > section { flex: none }
