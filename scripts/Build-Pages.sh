@@ -8,7 +8,7 @@ if [[ ! "$version" =~ ^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$ ]]; then
 fi
 python3 -B -m unittest discover -s scripts
 python3 -B scripts/check.py
-cp -R site/index.html site/gallery.css site/glasskit-preset.css site/icons site/canyon-flow "$output/"
+cp -R site/index.html site/gallery.css site/icons site/canyon-flow "$output/"
 if [[ "${REFRESH_GALLERY:-}" == true ]]; then
   python3 scripts/gallery.py "$output"
 else
