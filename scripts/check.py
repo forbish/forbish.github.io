@@ -1,6 +1,5 @@
 """Verify the URL-only manifest, rendered gallery and exact Pages payload."""
 
-import hashlib
 import json
 import re
 import sys
@@ -11,21 +10,29 @@ from gallery import MOTION, SOCIAL, render
 
 
 class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.styles = []
+
     def handle_starttag(self, tag, attrs):
+        if tag == "link" and "stylesheet" in (dict(attrs).get("rel") or "").lower().split():
+            self.styles.append(dict(attrs))
         if tag == "a" and not dict(attrs).get("href", "").startswith("https://"):
             raise ValueError("Expected HTTPS link")
 
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "site")
 text = (root / "index.html").read_text(encoding="utf-8")
-Links().feed(text)
-preset = "glasskit-preset.css"
+links = Links()
+links.feed(text)
 lock = Path(__file__).resolve().parents[1] / "glasskit-preset.lock.json"
-digest = json.loads(lock.read_text(encoding="utf-8"))["cssSha256"]
-if hashlib.sha256((root / preset).read_bytes()).hexdigest() != digest:
-    raise SystemExit("GlassKitPreset differs from the pinned build.")
-if re.findall(r'<link rel="stylesheet" href="([^"]+)"', text) != [preset, "gallery.css"]:
-    raise SystemExit("Load GlassKitPreset once before gallery.css.")
+pin = json.loads(lock.read_text(encoding="utf-8"))
+if links.styles != [
+    {"rel": "stylesheet", "href": pin["href"], "integrity": pin["integrity"],
+     "crossorigin": "anonymous", "referrerpolicy": "no-referrer"},
+    {"rel": "stylesheet", "href": "gallery.css"},
+]:
+    raise SystemExit("Load the pinned GlassKitPreset once before gallery.css.")
 if "<body data-glasskit-preset>" not in text:
     raise SystemExit("Missing gallery preset scope.")
 items = json.loads((root / "projects.json").read_text(encoding="utf-8"))
@@ -51,7 +58,6 @@ if 'href="https://hire.forb.sh/"' not in text or 'href="https://github.com/forbi
 expected = {
     "index.html",
     "gallery.css",
-    "glasskit-preset.css",
     "icons/dynamic-backgrounds.svg",
     "icons/github.svg",
     "canyon-flow/index.html",

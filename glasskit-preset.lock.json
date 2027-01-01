@@ -1,9 +1,4 @@
 {
-  "package": "@forbish/glasskit-preset",
-  "version": "1.0.0",
-  "url": "https://github.com/forbish/GlassKitPreset/releases/download/v1.0.0/forbish-glasskit-preset-1.0.0.tgz",
-  "sha256": "f0d75f4054c8907832068f06e0ef7beaef5a4cce9666cbe94bf3dd4936d093b3",
-  "source": "3892a81d3ccd462bccf88ed8b0ce88952beaf2c3",
-  "glasskit": "74b412d8d565a1e569c1febebe6cfd2109aa58b5",
-  "cssSha256": "9e84d98fb1af2240b7e5435e9f395f64ab5a7e990b42fdca5529138d7e099546"
+  "href": "https://cdn.jsdelivr.net/gh/forbish/GlassKitPreset@v1.0.1/dist/glasskit-preset.css",
+  "integrity": "sha384-u9WnVvTcvI5bMosV7WUTvQ9EM73J3kvPrzSLzIv8+v7MLd3of4tkbDWfVFAv6knz"
 }
