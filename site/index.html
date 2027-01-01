@@ -243,7 +243,15 @@
       history.scrollRestoration = 'manual';
       const positionWall = () => window.scrollTo(0, 96);
       addEventListener('pageshow', positionWall);
-      addEventListener('resize', positionWall);
+      addEventListener('resize', () => {
+        positionWall();
+        // WebKit can reset root scrolling after the new layout settles.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const focused = gallery.querySelector('a:focus-visible');
+          if (focused) focused.scrollIntoView({block: 'nearest'});
+          if (window.scrollY !== 96) positionWall();
+        }));
+      });
       positionWall();
 
       // Let the footer come fully into view at the end of the gallery.
