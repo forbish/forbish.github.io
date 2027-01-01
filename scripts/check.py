@@ -1,5 +1,6 @@
 """Verify the URL-only manifest, rendered gallery and exact Pages payload."""
 
+import hashlib
 import json
 import re
 import sys
@@ -27,10 +28,13 @@ links = Links()
 links.feed(text)
 lock = Path(__file__).resolve().parents[1] / "glasskit-preset.lock.json"
 pin = json.loads(lock.read_text(encoding="utf-8"))
+gallery = "gallery.css"
+if len(sys.argv) > 1:
+    gallery += "?v=" + hashlib.sha256((root / gallery).read_bytes()).hexdigest()[:12]
 if links.styles != [
     {"rel": "stylesheet", "href": pin["href"], "integrity": pin["integrity"],
      "crossorigin": "anonymous", "referrerpolicy": "no-referrer"},
-    {"rel": "stylesheet", "href": "gallery.css"},
+    {"rel": "stylesheet", "href": gallery},
 ]:
     raise SystemExit("Load the pinned GlassKitPreset once before gallery.css.")
 if "<body data-glasskit-preset>" not in text:
