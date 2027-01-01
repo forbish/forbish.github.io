@@ -37,3 +37,9 @@ The animated Dynamic Backgrounds tile is aligned to the 1280 Ãƒâ€” 640 pr
 Load the versioned jsDelivr stylesheet once before gallery.css. Keep anonymous CORS, no-referrer and the data-glasskit-preset body scope. The offline build checks the URL and SHA-384 integrity attribute against glasskit-preset.lock.json. Rendering the preset requires network access or a warm browser cache.
 
 For upgrades, verify the CDN bytes against the release CSS, retain both MIT notices upstream and update the lock and HTML together. Check both themes, focus and contrast. Revert the delivery change to restore the previous bundle.
+
+## Portfolio hostname
+
+Cloudflare routes `portfolio.forb.sh/*` to the `forbish-portfolio` Worker over a proxied CNAME targeting `forbish.github.io`. Keep the GitHub Pages custom domain unset so other project sites retain their own URLs. The Worker serves only the gallery paths. Pages refreshes need no Worker deployment unless the file list changes.
+
+Run `node --test worker/index.test.mjs` with Node 24 before uploading `worker/index.mjs` as an ES module. Deploy separately from Pages. To retire this alias, remove its DNS record before removing the route and Worker.
