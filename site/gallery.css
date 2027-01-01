@@ -227,11 +227,25 @@ section a.glass-card {
     margin-bottom: 0;
   }
 }
-/* On iOS the scroll mask also clips the fixed wallpaper behind Safari's bars.
-   Let the scrollport clip cards under the header without masking the canvas. */
-@supports (-webkit-touch-callout: none) {
-  main { mask-image: none }
-  iframe { min-height: 100lvh }
+/* Safari needs real document pixels behind both bars, outside the card mask. */
+html.ios-offset { overflow: hidden; height: 100% }
+.ios-offset body {
+  position: relative;
+  margin: 0;
+  overflow: clip;
+  height: calc(100lvh + 224px);
+}
+.ios-offset .wall { position: absolute; inset: 0; pointer-events: none }
+.ios-offset .wall iframe { position: absolute; z-index: auto }
+.ios-offset header.glass-card { position: fixed; inset: var(--top) 0 auto; margin: 0 auto }
+.ios-offset main {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  padding-block: calc(var(--top) + var(--header-height) + var(--gap)) var(--bottom);
+  scroll-padding-block: calc(var(--top) + var(--header-height) + 10px) 60px;
+  mask-image: linear-gradient(transparent var(--top), black calc(var(--top) + var(--header-height)),
+    black calc(100% - var(--fade, 0px)), transparent);
 }
 main { display: flex; flex-direction: column; gap: var(--gap) }
 main > section { flex: none }

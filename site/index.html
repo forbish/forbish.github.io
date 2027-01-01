@@ -232,6 +232,29 @@
     }
 
     const frame = document.querySelector('iframe');
+    if (CSS.supports('-webkit-touch-callout', 'none') && CSS.supports('height', '100lvh')) {
+      document.documentElement.classList.add('ios-offset');
+      const wall = document.createElement('div');
+      wall.className = 'wall';
+      document.body.prepend(wall);
+      wall.append(frame);
+
+      // Leave 96px above the clock and 128px below the toolbar.
+      history.scrollRestoration = 'manual';
+      const positionWall = () => window.scrollTo(0, 96);
+      addEventListener('pageshow', positionWall);
+      addEventListener('resize', positionWall);
+      positionWall();
+
+      // Let the footer come fully into view at the end of the gallery.
+      const updateFade = () => {
+        const remaining = gallery.scrollHeight - gallery.clientHeight - gallery.scrollTop;
+        gallery.style.setProperty('--fade', Math.max(0, Math.min(32, remaining)) + 'px');
+      };
+      gallery.addEventListener('scroll', updateFade, {passive: true});
+      addEventListener('resize', updateFade);
+      updateFade();
+    }
     const configure = () => frame.contentWindow.postMessage({
       type: 'wallpaper:configure',
       values: {theme:document.documentElement.dataset.theme, palette:'lagoon', layers:19, speed:35, paused:false}
