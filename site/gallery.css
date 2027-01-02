@@ -2,9 +2,7 @@
 html { scroll-padding-top: 13rem; scrollbar-color: #83c3cc #082e42 }
 body {
   /* Protect labels from wallpaper highlights and artwork scrolling under the header. */
-  --header-backing: rgb(0 17 35 / 58%);
-  --tone: 0 24 15;
-  --control-tint: 19%;
+  --header-backing: rgb(0 49 70 / 18%);
   --solid: #062a3a;
   --glasskit-preset-tint: rgb(0 48 66 / 32%);
   --profile-tint: rgb(19 78 112 / 55%);
@@ -40,9 +38,7 @@ header, section {
   margin-inline: auto;
 }
 [data-theme=light] body {
-  --header-backing: rgb(241 255 252 / 56%);
-  --tone: 240 255 247;
-  --control-tint: 16%;
+  --header-backing: rgb(174 247 255 / 18%);
   --solid: #eefaf7;
   --glasskit-preset-tint: rgb(204 244 240 / 68%);
   --profile-tint: rgb(178 220 249 / 62%);
@@ -71,7 +67,7 @@ header, nav {
   gap: 1rem;
 }
 header.glass-card {
-  background-color: var(--header-backing);
+  --glasskit-preset-tint: var(--header-backing);
   position: relative;
   z-index: 1;
   padding: clamp(18px, 2vw, 28px) clamp(22px, 3vw, 40px);
@@ -85,45 +81,18 @@ nav {
   font-weight: 600;
 }
 a { color: inherit; text-decoration: none }
-nav a, #theme-switch {
-  --control-filter: blur(calc(var(--glasskit-preset-surface-blur) / 2))
-    saturate(150%) brightness(1.2);
-  -webkit-backdrop-filter: var(--control-filter);
-  backdrop-filter: var(--control-filter);
-}
-nav a {
-  display: inline-flex;
-  justify-content: center;
-  white-space: nowrap;
-  width: max(9.6em, 158px);
-  align-items: center;
-  gap: 12px;
-  padding-block: max(12px, var(--radius) - 17px);
-  padding-inline: 16px 20px;
+nav a.glass-btn {
   --glasskit-preset-tint: var(--profile-tint);
-  background-color: var(--glasskit-preset-tint);
-  border: 1px solid #ceeefe66;
-  border-radius: var(--radius);
+  color: inherit;
+  border: 1px solid var(--gl-border-medium);
+  box-shadow: var(--gl-shadow-btn), var(--gl-inset-strong);
+  gap: 7px;
+  padding-inline: 14px;
 }
-nav .resume { --glasskit-preset-tint: var(--resume-tint) }
-.github::before, .resume svg { width: 42px; height: 42px }
+nav a.resume { --glasskit-preset-tint: var(--resume-tint) }
+nav .github::before, .resume svg { width: 24px; height: 24px; flex: none }
 .resume svg { overflow: visible }
-#theme-switch {
-  background-color: var(--glasskit-switch-tint, rgb(107 61 190 / 30%));
-  --gl-pill-size: 44px;
-  --gl-surface-3: rgb(var(--tone) / var(--control-tint));
-  --gl-surface-5: rgb(var(--tone) / 40%);
-  flex: none;
-  padding: 0;
-  color: #adffdf;
-}
-[data-theme=light] #theme-switch { color: #00372c; background-color: var(--glasskit-switch-tint, rgb(255 176 32 / 26%)) }
-@media (forced-colors: none) {
-  #theme-switch:not(:hover) { background-image: var(--gl-gloss-droplet) }
-}
-#theme-switch:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
-#theme-switch svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round }
-[data-theme=light] .moon, [data-theme=dark] .sun { display: none }
+#theme-switch { flex: none }
 .spark { opacity: 0 }
 @keyframes write {
   12%, 24% { width: 30px }
@@ -139,9 +108,9 @@ nav .resume { --glasskit-preset-tint: var(--resume-tint) }
   0%, 100% { opacity: 0; transform: scale(0) }
   42% { opacity: 1; transform: scale(1.42) }
 }
-.github::before {
+nav .github::before {
   content: "";
-  background: url(icons/github.svg) center/35px no-repeat;
+  background: url(icons/github.svg) center/22px no-repeat;
   filter: brightness(0) invert(1);
 }
 @keyframes nod {
@@ -159,13 +128,13 @@ nav .resume { --glasskit-preset-tint: var(--resume-tint) }
   body:not(.touch) .resume:is(:hover, :focus-visible) .spark {
     animation: flash .32s ease-out .8s;
   }
-  body:not(.touch) .github:is(:hover, :focus-visible)::before { animation: nod .55s ease-in-out }
+  body:not(.touch) nav .github:is(:hover, :focus-visible)::before { animation: nod .55s ease-in-out }
 }
 .art { display: block; position: relative }
 a[href$="/dynamic-backgrounds"] .art.overlay::after {
   content: "";
   position: absolute;
-  /* Match the rounded tile in the 1280 × 640 gallery artwork. */
+  /* Match the rounded tile in the 1280 Ãƒâ€” 640 gallery artwork. */
   left: 9.45%;
   top: 24.45%;
   width: 21.55%;
@@ -209,7 +178,6 @@ section {
   gap: var(--gap);
 }
 section a.glass-card {
-  background-color: var(--glasskit-preset-tint);
   display: block;
   height: 100%;
   padding: 12px 12px 22px;
@@ -281,6 +249,16 @@ section:not(:has(a)) + .empty { display: block }
 .empty { display: none; margin: 0 auto; padding: 1rem; max-width: var(--content); text-align: center }
 /* Keep the repository link usable when the CDN is unavailable. */
 @layer fallback {
+  nav a, section a { background-color: var(--glasskit-preset-tint) }
+  .signature svg { width: 20px; height: 20px; fill: currentColor }
+  #theme-switch:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+  #theme-switch svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round }
+  [data-theme=light] .moon, [data-theme=dark] .sun { display: none }
+
+  nav a, #theme-switch { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: var(--radius) }
+  #theme-switch { width: 44px; background-color: rgb(107 61 190 / 30%); color: white }
+  [data-theme=light] #theme-switch { background-color: rgb(255 176 32 / 26%); color: black }
+  header.glass-card { background-color: var(--solid) }
   .signature { width: fit-content; border-radius: 999px; font-size: .9rem }
   .signature .github {
     display: flex;
@@ -298,7 +276,7 @@ section:not(:has(a)) + .empty { display: block }
 }
 [data-theme=light] .signature { --glasskit-preset-tint: rgb(225 250 255 / 50%) }
 .signature .github { justify-content: center; width: 100% }
-.signature .github::before { width: 18px; height: 18px; background-size: 18px }
+.signature span { margin: 0; color: inherit }
 section img {
   display: block;
   width: 100%;
@@ -330,25 +308,22 @@ main:focus-visible { outline-offset: -4px }
 @media (max-width: 780px) {
   header.glass-card { gap: 10px; padding: 16px }
   nav { gap: 8px }
-  nav a { width: 8.45em; padding: 8px 10px; gap: 7px; font-size: .95rem; }
-  .github::before, .resume svg { width: 36px; height: 36px }
-  .github::before { background-size: 30px }
+  nav a.glass-btn { padding-inline: 8px; gap: 5px }
 }
 @media (max-width: 610px) {
   header.glass-card { padding: 14px 12px; gap: 8px }
-  nav a { padding: 9px 6px; gap: 4px; font-size: .9rem; width: 7.9em }
-  .github::before, .resume svg { width: 34px; height: 34px }
+  nav a.glass-btn { padding-inline: 5px; gap: 4px }
 }
 @media (max-width: 35rem) {
   header.glass-card { flex-direction: column; text-align: center }
   nav { width: 100% }
-  nav a { flex: 1 1 0; min-width: 0 }
+  nav a.glass-btn { flex: 1 1 0; min-width: 0 }
 }
 @media (max-width: 360px) {
   nav { gap: 5px }
-  nav a { padding-inline: 2px; gap: 2px; font-size: .85rem }
-  .github::before, .resume svg { width: 27px; height: 34px }
-  .github::before { background-size: 25px }
+  nav a.glass-btn { padding-inline: 2px; gap: 2px; font-size: .8rem }
+  nav .github::before, .resume svg { width: 20px; height: 20px }
+  nav .github::before { background-size: 18px }
 }
 @media (max-height: 500px) {
   html { scroll-padding-top: 1rem }
