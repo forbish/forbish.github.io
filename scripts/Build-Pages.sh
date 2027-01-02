@@ -17,5 +17,5 @@ fi
 css=$(sha256sum "$output/gallery.css")
 sed -i "s|href=\"gallery.css\"|href=\"gallery.css?v=${css:0:12}\"|" "$output/index.html"
 sed -i "s/<!--gallery-version-->/ - v${version}/" "$output/index.html"
-grep -Fq "@forbish</a> - v${version}" "$output/index.html"
+grep -Fq "forbish/forbish.github.io - v${version}</span></a>" "$output/index.html"
 python3 -B scripts/check.py "$output"

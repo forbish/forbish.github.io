@@ -3,10 +3,12 @@ html { scroll-padding-top: 13rem; scrollbar-color: #83c3cc #082e42 }
 body {
   /* Protect labels from wallpaper highlights and artwork scrolling under the header. */
   --header-backing: rgb(0 17 35 / 58%);
-  --caption-backing: rgb(0 17 35 / 18%);
   --tone: 0 24 15;
   --control-tint: 19%;
-  --solid: #261d3c;
+  --solid: #062a3a;
+  --glasskit-preset-tint: rgb(0 48 66 / 32%);
+  --profile-tint: rgb(19 78 112 / 55%);
+  --resume-tint: rgb(0 107 96 / 68%);
   --hover: #06465c66;
   --pressed: #16445699;
   --gl-border-medium: rgb(224 210 255 / 30%);
@@ -39,10 +41,12 @@ header, section {
 }
 [data-theme=light] body {
   --header-backing: rgb(241 255 252 / 56%);
-  --caption-backing: var(--header-backing);
   --tone: 240 255 247;
   --control-tint: 16%;
-  --solid: #f5faf8;
+  --solid: #eefaf7;
+  --glasskit-preset-tint: rgb(204 244 240 / 68%);
+  --profile-tint: rgb(178 220 249 / 62%);
+  --resume-tint: rgb(104 226 199 / 64%);
   --hover: #edffffa8;
   --pressed: #fff4c4cf;
   --gl-border-medium: #fff9;
@@ -58,7 +62,7 @@ header, section {
 [data-theme=light] .glass-card { text-shadow: 0 1px 3px #fffc }
 [data-theme=light] :is(p, span) { color: #102835 }
 [data-theme=light] .github::before { filter: brightness(0) }
-[data-theme=light] nav a { background: #ffffff4d; border-color: #17384f66 }
+[data-theme=light] nav a { border-color: #17384f66 }
 [data-theme=light] :focus-visible { outline-color: #5630a0 }
 header, nav {
   display: flex;
@@ -96,13 +100,16 @@ nav a {
   gap: 12px;
   padding-block: max(12px, var(--radius) - 17px);
   padding-inline: 16px 20px;
-  background: #b3eaff12;
+  --glasskit-preset-tint: var(--profile-tint);
+  background-color: var(--glasskit-preset-tint);
   border: 1px solid #ceeefe66;
   border-radius: var(--radius);
 }
+nav .resume { --glasskit-preset-tint: var(--resume-tint) }
 .github::before, .resume svg { width: 42px; height: 42px }
 .resume svg { overflow: visible }
 #theme-switch {
+  background-color: var(--glasskit-switch-tint, rgb(107 61 190 / 30%));
   --gl-pill-size: 44px;
   --gl-surface-3: rgb(var(--tone) / var(--control-tint));
   --gl-surface-5: rgb(var(--tone) / 40%);
@@ -110,7 +117,7 @@ nav a {
   padding: 0;
   color: #adffdf;
 }
-[data-theme=light] #theme-switch { color: #00372c }
+[data-theme=light] #theme-switch { color: #00372c; background-color: var(--glasskit-switch-tint, rgb(255 176 32 / 26%)) }
 @media (forced-colors: none) {
   #theme-switch:not(:hover) { background-image: var(--gl-gloss-droplet) }
 }
@@ -202,7 +209,7 @@ section {
   gap: var(--gap);
 }
 section a.glass-card {
-  background-color: var(--caption-backing);
+  background-color: var(--glasskit-preset-tint);
   display: block;
   height: 100%;
   padding: 12px 12px 22px;
@@ -217,7 +224,7 @@ section a.glass-card {
     mask-image: linear-gradient(transparent, black calc(var(--header-height) - var(--radius)));
     overflow-y: auto;
     scrollbar-gutter: stable both-edges;
-    scrollbar-width: thin;
+    --glasskit-scrollbar-thumb: #83c3cc;
     padding-block: calc(var(--header-height) - var(--radius) + var(--gap)) var(--bottom);
     scroll-padding-top: calc(var(--header-height) - var(--radius) + 10px);
   }
@@ -272,19 +279,25 @@ main { display: flex; flex-direction: column; gap: var(--gap) }
 main > section { flex: none }
 section:not(:has(a)) + .empty { display: block }
 .empty { display: none; margin: 0 auto; padding: 1rem; max-width: var(--content); text-align: center }
+/* Keep the repository link usable when the CDN is unavailable. */
+@layer fallback {
+  .signature { width: fit-content; border-radius: 999px; font-size: .9rem }
+  .signature .github {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 44px;
+    padding-inline: 1rem;
+    border-radius: inherit;
+  }
+}
 .signature {
   --glasskit-preset-tint: rgb(0 32 52 / 45%);
-  width: fit-content;
   margin: auto auto 0;
-  padding: 0 1rem;
-  border-radius: 999px;
-  font-size: .9rem;
-  font-variant-numeric: tabular-nums;
   flex: none;
 }
 [data-theme=light] .signature { --glasskit-preset-tint: rgb(225 250 255 / 50%) }
-.signature, .signature .github { display: flex; align-items: center; gap: .4rem }
-.signature .github { min-height: 44px; font-weight: 600; border-radius: 999px }
+.signature .github { justify-content: center; width: 100% }
 .signature .github::before { width: 18px; height: 18px; background-size: 18px }
 section img {
   display: block;

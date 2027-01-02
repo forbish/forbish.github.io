@@ -16,6 +16,9 @@ class Links(HTMLParser):
         self.styles = []
 
     def handle_starttag(self, tag, attrs):
+        # The portfolio has no CSP. Review any new policy with the CDN pin.
+        if tag == "meta" and (dict(attrs).get("http-equiv") or "").strip().lower() == "content-security-policy":
+            raise ValueError("Review the new stylesheet policy before deployment")
         if tag == "link" and "stylesheet" in (dict(attrs).get("rel") or "").lower().split():
             self.styles.append(dict(attrs))
         if tag == "a" and not dict(attrs).get("href", "").startswith("https://"):

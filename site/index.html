@@ -22,8 +22,8 @@
     const currentTheme = () => preference || systemTheme();
     document.documentElement.dataset.theme = currentTheme();
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/forbish/GlassKitPreset@v1.0.1/dist/glasskit-preset.css"
-        integrity="sha384-u9WnVvTcvI5bMosV7WUTvQ9EM73J3kvPrzSLzIv8+v7MLd3of4tkbDWfVFAv6knz"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/forbish/GlassKitPreset@v2.0.0/dist/glasskit-preset.css"
+        integrity="sha384-/bjfObRDYEIxwA7tFV+e7+pP0sJmrkKaLrBJDJwKKvDDBDPIHFc/YNC2XwYnmk1H"
         crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="gallery.css">
 </head>
@@ -135,10 +135,10 @@
           </svg>
           Résumé
         </a>
-        <button class="glass-pill" id="theme-switch" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></svg></button>
+        <button class="glass-pill glasskit-theme-switch" id="theme-switch" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></svg></button>
       </nav>
     </header>
-  <main tabindex="0" aria-label="Project gallery">
+  <main class="glasskit-scrollbar" tabindex="0" aria-label="Project gallery">
     <iframe title="Canyon Flow" tabindex="-1" aria-hidden="true"></iframe>
     <section aria-label="Projects">
       <div>
@@ -206,8 +206,8 @@
       </div>
     </section>
     <p class="empty glass-card glass-card--glow">No previews available. Browse the projects on GitHub using the link above.</p>
-    <footer class="signature glass-card glass-card--glow">
-      <a class="github" href="https://github.com/forbish">@forbish</a><!--gallery-version-->
+    <footer class="signature glass-card glass-card--glow glasskit-signature">
+      <a class="github" href="https://github.com/forbish/forbish.github.io"><span>forbish/forbish.github.io<!--gallery-version--></span></a>
     </footer>
   </main>
   <script>

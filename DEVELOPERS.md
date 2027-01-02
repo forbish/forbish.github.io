@@ -36,6 +36,8 @@ The animated Dynamic Backgrounds tile is aligned to the 1280 Ãƒâ€” 640 pr
 
 Load the versioned jsDelivr stylesheet once before gallery.css. Keep anonymous CORS, no-referrer and the data-glasskit-preset body scope. The offline build checks the URL and SHA-384 integrity attribute against glasskit-preset.lock.json. Rendering the preset requires network access or a warm browser cache.
 
+Before the build, Pages verifies the supplier CLI against its pinned SHA-256 and runs it outside the checkout with Node 24. The release command checks the historical archive for v1 or the standalone CSS asset metadata for v2 and later. Its CDN URL and integrity must match the lockfile. Review the CLI commit and digest together, separately from Renovate stylesheet updates. Major updates require manual review.
+
 For upgrades, verify the CDN bytes against the release CSS, retain both MIT notices upstream and update the lock and HTML together. Check both themes, focus and contrast. Revert the delivery change to restore the previous bundle.
 
 ## Portfolio hostname

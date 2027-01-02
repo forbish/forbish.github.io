@@ -11,7 +11,9 @@
     "enabled": true,
     "automerge": false,
     "minimumReleaseAge": "0 days",
-    "schedule": ["at any time"]
+    "schedule": [
+      "at any time"
+    ]
   },
   "packageRules": [
     {
@@ -27,8 +29,73 @@
       "automerge": false,
       "platformAutomerge": false,
       "rebaseWhen": "conflicted"
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchPackageNames": [
+        "forbish/GlassKitPreset"
+      ],
+      "matchFileNames": [
+        "site/index.html",
+        "glasskit-preset.lock.json"
+      ],
+      "allowedVersions": "/^v[1-9][0-9]*(?:\\.(?:0|[1-9][0-9]*)){2}$/",
+      "automerge": false,
+      "ignoreTests": false,
+      "groupName": "GlassKitPreset CDN",
+      "autoReplaceGlobalMatch": true,
+      "separateMajorMinor": true,
+      "schedule": [
+        "* * * * 1"
+      ],
+      "timezone": "Australia/Brisbane"
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchPackageNames": [
+        "forbish/GlassKitPreset"
+      ],
+      "matchFileNames": [
+        "site/index.html",
+        "glasskit-preset.lock.json"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false
     }
   ],
   "automerge": false,
-  "enabled": true
+  "enabled": true,
+  "customDatasources": {
+    "glasskit-preset": {
+      "defaultRegistryUrlTemplate": "https://raw.githubusercontent.com/forbish/GlassKitPreset/main/cdn.json",
+      "format": "json",
+      "transformTemplates": [
+        "$count($distinct(releases.version)) = $count(releases) and $count(releases[$contains(digest, /^sha384-[A-Za-z0-9+\\/]{64}$/)]) = $count(releases) ? $ : null"
+      ]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^site\\/index\\.html$/",
+        "/^glasskit-preset\\.lock\\.json$/"
+      ],
+      "matchStrings": [
+        "https://cdn\\.jsdelivr\\.net/gh/forbish/GlassKitPreset@(?<currentValue>v[1-9][0-9]*(?:\\.(?:0|[1-9][0-9]*)){2})/dist/glasskit-preset\\.css\"(?:\\s+integrity=|,\\s*\"integrity\":\\s*)\"(?<currentDigest>sha384-[A-Za-z0-9+/]{64})\""
+      ],
+      "depNameTemplate": "forbish/GlassKitPreset",
+      "datasourceTemplate": "custom.glasskit-preset",
+      "versioningTemplate": "semver"
+    }
+  ]
 }
