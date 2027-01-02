@@ -26,6 +26,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify GlassKitPreset CDN pin
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          commit=c1c2a26315b5c8472febb25ee0e358628610ae87
+          digest=3965b93e660274a804e393062ea162b8433118e3fdd91c615ba10554caf0400c
+          curl -fsS --max-time 30 "https://raw.githubusercontent.com/forbish/GlassKitPreset/$commit/scripts/update-subscriber.mjs" -o update-subscriber.mjs
+          echo "$digest  update-subscriber.mjs" | sha256sum --check -
+          lock="$GITHUB_WORKSPACE/glasskit-preset.lock.json"
+          test -f "$lock" && test ! -L "$lock" || exit 1
+          version=$(jq -er '.href | capture("@v(?<version>[1-9][0-9]*[.][0-9]+[.][0-9]+)/dist/glasskit-preset[.]css$").version' "$lock")
+          node update-subscriber.mjs release "$version" > verified.json
+          jq -e --slurpfile expected verified.json '. == $expected[0]' "$lock"
       - name: Build and verify the site
         env:
           REFRESH_GALLERY: ${{ github.event_name != 'pull_request' && !env.ACT }}
